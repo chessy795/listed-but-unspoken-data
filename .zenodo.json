@@ -1,0 +1,9 @@
+{
+  "title": "Listed but Unspoken: spoken frequency norms for 133,302 dictionary phrases in twelve languages (data and code)",
+  "upload_type": "dataset",
+  "description": "<p>Spoken frequency norms for all multiword entries of phrase dictionaries in twelve languages (English, German, French, Spanish, Italian, Portuguese, Russian, Tagalog, Japanese, Korean, Mandarin, Cantonese), counted with one open matcher in just over one billion words and characters of native speech (YouTube captions; the Emilia corpus for Mandarin). Per item: counts, rates per million, confidence intervals, video counts, dispersion, news and subtitle counts, and a false-match flag. Includes the phrase matcher and analysis scripts. Accompanies the preprint by Pang (2026).</p><p>Licences: data CC BY-SA 4.0, except data/zh_emilia_nc.csv (CC BY-NC 4.0); code MIT.</p>",
+  "creators": [{"name": "Pang, Peter"}],
+  "license": "cc-by-sa-4.0",
+  "keywords": ["idioms", "multiword expressions", "formulaic language", "spoken frequency norms", "YouTube captions", "dictionaries", "cross-linguistic", "psycholinguistics"],
+  "version": "1.0.0"
+}
