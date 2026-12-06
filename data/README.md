@@ -24,6 +24,7 @@ One file per language (CSV and Parquet). One row per inventory item. Counts and 
   (words; characters for zh, yue, ja, ko). `ci_low`, `ci_high`: Garwood exact Poisson 95% interval, as a rate.
 - `videos`: videos with at least one hit. `dp`: Gries DP over videos (0 = spread evenly, 1 = one video).
   `alive_3_videos`: heard in 3 or more videos. Channel ids are not known for most videos, so the unit is the video.
+  For yue the unit is a video or a machine-transcript clip (no video ids in that source); see the top README, 1.0.1.
 - `written_*`: Leipzig Corpora Collection news sentences (tl: Wikipedia). Empty where not counted.
 - `street_*`: the subset of the spoken corpus that is street interviews (Easy Languages videos, subtitles read off the
   picture). Native and unscripted, but small. Already included in `spoken_*`. Only es, fr, de, it, pt, ru have enough.

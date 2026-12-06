@@ -11,5 +11,7 @@ They read the author's local corpora (YouTube captions, OpenSubtitles, TED, Leip
 - `analysis/check_table.py`: table checks and split-half reliability.
 - `analysis/evidence_table.py`, `analysis/headline_numbers.py`, `analysis/paper_tables.py`, `analysis/paper_figures_v02.py`: numbers, tables and figures in the paper.
 - `analysis/emilia_compare.py`, `analysis/asr_agree.js`: Mandarin corpus comparison and the transcript-agreement check.
+- `analysis/yue_asr_clips.js`, `analysis/yue_units.py`, `analysis/yue_units_release.py`: Cantonese machine-transcript clips as units (counts, split-half, thinning, released columns).
+- `analysis/validation/`: human-norms validation (item lists, counting, correlations, Fisher-z pooling, joint YouTube/film/news model) for English, German, French, Italian and Spanish norm sets.
 
 The dictionary inventories match the `item` column of each `data/<lang>.csv`.

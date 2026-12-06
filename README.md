@@ -1,6 +1,6 @@
 # Listed but Unspoken: spoken frequency norms for dictionary phrases in 12 languages
 
-**Version 1.0.0 (December 2026).** DOI: [10.5281/zenodo.24886483](https://doi.org/10.5281/zenodo.24886483). Accompanies the preprint *Listed but unspoken* (Pang, 2026).
+**Version 1.0.1 (December 2026).** DOI: [10.5281/zenodo.24886483](https://doi.org/10.5281/zenodo.24886483). Accompanies the preprint *Listed but unspoken* (Pang, 2026).
 
 This dataset gives a spoken frequency for every multiword entry of phrase dictionaries in 12 languages. Entries include idioms, proverbs, phrasal verbs, collocations, social formulas, set phrases, and Chinese chengyu and xiehouyu. The frequencies come from human-uploaded YouTube captions.
 
@@ -8,7 +8,7 @@ This dataset gives a spoken frequency for every multiword entry of phrase dictio
 |---|---|
 | Languages | English, German, French, Spanish, Italian, Portuguese, Russian, Tagalog, Japanese, Korean, Mandarin, Cantonese |
 | Dictionary items | 133,302 (paper definition), 138,498 rows released, including corpus-mined phrases (marked `mined`); see `data/README.md` |
-| Speech | 528 million words or characters of uploaded (not automatic) YouTube captions; 5–282M per language |
+| Speech | 528 million words or characters of uploaded (not automatic) YouTube captions, except Cantonese (machine transcripts of Hong Kong YouTube clips plus subtitles read off the picture); 5–282M per language |
 | Comparison text | news (Leipzig Corpora Collection), film/TV subtitles and TED talks (pooled) |
 | Per item | spoken count, rate per million, 95% interval, number of videos, dispersion (Gries DP), news count |
 
@@ -18,6 +18,11 @@ This dataset gives a spoken frequency for every multiword entry of phrase dictio
 - The never-heard share depends on corpus size. In English it is 68.5% in a 5-million-word sample and 29.4% in the full 282 million words.
 - Korean, same 48 million characters: 53.9% of idioms in the learner dictionary (KRDict) are never heard, against 91.2% in the full dictionary (Urimalsaem).
 - A zero means "not seen in this much speech", not "not used in the language".
+
+## Changes in 1.0.1
+- Cantonese: our extract of the alvanlii/cantonese-youtube machine transcripts kept no video ids, so 1.0.0 counted its 10.0M characters as one video. Each of its 101,233 clips is now its own unit next to the 1,051 OCR videos. `videos`, `dp` and `alive_3_videos` in `data/yue.*` are recomputed over these units (`code/analysis/yue_units_release.py`); counts and rates are unchanged. With 100,000+ short units, DP runs high for every item, so compare Cantonese DP only within Cantonese.
+- Validation code added (`code/analysis/validation/`): the Spanish idiom norms of Gavilán et al. (2021), counted like the other four norm sets, and a joint model of familiarity on YouTube, film and news rates.
+- `code/analysis/yue_asr_clips.js`, `code/analysis/yue_units.py`: Cantonese clip-level counts, split-half and 5M thinning. Figure 1 script now draws the Emilia Mandarin curve.
 
 ## Files
 - `data/<lang>.csv` and `data/<lang>.parquet`: one row per item. Columns are described in `data/README.md`.
