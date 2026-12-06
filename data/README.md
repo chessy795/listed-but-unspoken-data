@@ -14,7 +14,7 @@ One file per language (CSV and Parquet). One row per inventory item. Counts and 
 | pt | 3,195 | 2,150 | 14,413,094 words | 14,067 | 0.069 | 0.952 | stable | por_news_2024_1M-sentences.txt | 1 |
 | ru | 3,150 | 2,516 | 38,793,516 words | 50,320 | 0.026 | 0.982 | stable | rus_news_2024_1M-sentences.txt | 0 |
 | tl | 515 | 238 | 11,524,836 words | 6,804 | 0.087 | 0.896 | not yet stable | tgl_wikipedia_2021_100K-sentences.txt | 8 |
-| yue | 2,283 | 937 | 13,503,201 characters | 1,052 | 0.074 | 0.599 | not yet stable | not counted | 6947 |
+| yue | 2,283 | 937 | 13,503,201 characters | 102,284 | 0.074 | 0.716 | not yet stable | not counted | 6947 |
 | zh | 51,055 | 4,503 | 5,118,080 characters | 2,096 | 0.195 | 0.459 | not yet stable | zho_news_2020_300K-sentences.txt | 1 |
 
 ## Columns
@@ -31,7 +31,7 @@ One file per language (CSV and Parquet). One row per inventory item. Counts and 
 - `forum_*`: forum posts. Only yue so far (LIHKG), where it stands in as the written side.
 - `translated_*`: film/TV subtitles (OpenSubtitles) plus TED talks pooled. Outside English most of this is translated,
   not native speech. It is kept only to show the difference; use `spoken_*` for native rates.
-- `false_match_zeroed`: True where every judged hit line of a rare item (1-3 videos) was a false match, so its
+- `false_match_zeroed`: True where every judged line of a rare item (1-3 videos; the first matched line per video, up to 300 characters) was a false match, so its
   spoken counts were set to 0. Judges: Claude Haiku 5.5, or Codex gpt-6.2-sol where Haiku did not run.
 - `category`: spoken_only, written_only, both, neither (spoken hits vs written hits). Empty where no written count.
 - `structural_zero`: not assigned yet.
