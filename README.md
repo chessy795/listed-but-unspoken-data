@@ -13,7 +13,8 @@ This dataset gives a spoken frequency for every multiword entry of phrase dictio
 | Per item | spoken count, rate per million, 95% interval, number of videos, dispersion (Gries DP), news count |
 
 ## Main numbers (from `HEADLINE_NUMBERS.md`)
-- 88,269 of 133,302 dictionary items (66.2%) never occur once in the speech counted. Mandarin has the most items; without Mandarin the share is still 50%.
+- With Mandarin counted in the 509.0M-character Emilia corpus, an estimated 77,100 of 133,302 dictionary items (57.8%) never occur once in the speech counted. This is the headline figure of the preprint. It applies the sampled false-match correction described there to the raw Emilia counts in `data/zh_emilia_nc.csv`.
+- With Mandarin counted only in its 5.1M characters of YouTube captions (`data/zh.csv`), the share is 88,269 (66.2%). Without Mandarin it is 50%.
 - The never-heard share depends on corpus size. In English it is 68.5% in a 5-million-word sample and 29.4% in the full 282 million words.
 - Korean, same 48 million characters: 53.9% of idioms in the learner dictionary (KRDict) are never heard, against 91.2% in the full dictionary (Urimalsaem).
 - A zero means "not seen in this much speech", not "not used in the language".
@@ -30,7 +31,8 @@ No corpus text is included. Only item strings and counts are released.
 3. Two different model judges agreed on 90% of 14,444 judged lines.
 
 ## Known limits
-- **Small corpora:** Mandarin (5.1M characters), Cantonese, Japanese, Korean and Tagalog fall below a split-half reliability of 0.9. Treat their rare-item rates as rough.
+- **Small corpora:** Mandarin YouTube captions (5.1M characters), Cantonese and Japanese fall below a split-half reliability of 0.9, and Korean and Tagalog sit at it. Treat their rare-item rates as rough. The Emilia Mandarin counts are reliable (split-half .97 by speaker).
+- **Licence of the Emilia file:** `data/zh_emilia_nc.csv` is CC BY-NC 4.0, following the Emilia corpus. See `data/zh_emilia_nc.LICENSE.md`.
 - **Missed uses:** the matcher misses some modified idioms ("the beans got spilled"). In checked samples, 1–8% of never-heard items had a missed real use. Zeros are therefore a ceiling on the never-heard share and counts are a floor.
 - **Kind of speech:** YouTube captions are mostly planned talk to camera, not casual conversation.
 - **Cantonese:** items from CC-Canto and KFCD are held back until their terms are checked.
