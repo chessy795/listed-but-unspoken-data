@@ -1,6 +1,6 @@
 # Listed but Unspoken: spoken frequency norms for dictionary phrases in 12 languages
 
-**Version 0.1 (December 2026), preliminary.** Counts may change as the false-match check is completed.
+**Version 1.0.0 (December 2026).** DOI: [10.5281/zenodo.24886483](https://doi.org/10.5281/zenodo.24886483). Accompanies the preprint *Listed but unspoken* (Pang, 2026).
 
 This dataset gives a spoken frequency for every multiword entry of phrase dictionaries in 12 languages. Entries include idioms, proverbs, phrasal verbs, collocations, social formulas, set phrases, and Chinese chengyu and xiehouyu. The frequencies come from human-uploaded YouTube captions.
 

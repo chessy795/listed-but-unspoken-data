@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 title: "Listed but Unspoken: spoken frequency norms for dictionary phrases in 12 languages"
-version: "0.1"
+version: "1.0.0"
+doi: 10.5281/zenodo.24886483
 date-released: "2026-12-06"
 license: CC-BY-SA-4.0
 type: dataset
