@@ -1,0 +1,42 @@
+Listed but Unspoken, Peter Pang (2026)
+https://github.com/chessy795/listed-but-unspoken-data
+https://doi.org/10.5281/zenodo.24886482
+
+The twelve main tables are distributed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+The browser edition selects fields from the public tables and groups identical
+display strings within a language while retaining their source IDs. The counts
+are unchanged. No caption text, extra automatic tracks or Emilia data is included.
+
+Dictionary and count sources from the release documentation
+
+• Wiktionary contributors via Wiktextract and https://kaikki.org/ (CC BY-SA 4.0).
+• Urimalsaem and KRDict, National Institute of Korean Language (CC BY-SA 2.0 KR).
+  https://creativecommons.org/licenses/by-sa/2.0/kr/
+• The Japanese inventory uses material from JMdict. JMdict is the property
+  of the Electronic Dictionary Research and Development Group and is
+  used under its Creative Commons Attribution-ShareAlike 4.0 licence.
+  https://www.edrdg.org/jmdict/j_jmdict.html
+  https://www.edrdg.org/edrdg/licence.html
+• Rime Cantonese, CanCLID (core dictionary, CC BY 4.0).
+  https://github.com/rime/rime-cantonese
+• Hong Kong Cantonese Corpus, Luke and Wong (2015), CC BY.
+  https://github.com/fcbond/hkcancor
+• YODAS, Li et al. (2023), CC BY 3.0, and locally processed subtitles.
+  https://huggingface.co/datasets/espnet/yodas
+  https://creativecommons.org/licenses/by/3.0/
+• Cantonese clip counts use alvanlii/cantonese-youtube and subtitles read from video.
+  https://huggingface.co/datasets/alvanlii/cantonese-youtube
+• Leipzig Corpora Collection, Goldhahn et al. (2012), CC BY 4.0.
+  https://wortschatz.uni-leipzig.de/
+  https://creativecommons.org/licenses/by/4.0/
+• OpenSubtitles, Lison and Tiedemann (2016), and TED talks, counts only.
+  https://opus.nlpl.eu/
+
+The following MIT notices apply to their respective inventory sources.
+https://github.com/LiF-Lee/idioms  — Copyright (c) 2021 EliF
+https://github.com/pwxcoo/chinese-xinhua  — Copyright (c) 2018 PWXCOO
+https://github.com/thunlp/THUOCL  — Copyright (c) 2018 THUNLP
+
+The MIT permission notice and disclaimer below apply to these sources and
+the lookup software. Each source retains its original copyright.
