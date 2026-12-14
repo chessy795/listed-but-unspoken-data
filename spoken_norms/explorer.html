@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Listed but Unspoken • Spoken phrase explorer</title>
+<style>
+:root{--ink:#142c41;--soft:#506476;--paper:#fff;--mist:#f2f6f9;--rule:#d5dfe6;--blue:#264aaf;--tint:#e8efff;--teal:#00695d}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--mist);font:16px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1180px;margin:auto;width:92%}
+header,footer,nav,.tools,.row,form,.legend,.heading,.bar,.section-title{display:flex;align-items:center}
+header,footer,.row,.heading,.section-title{justify-content:space-between}
+header{padding:28px 0 21px;gap:15px}
+nav,form{gap:14px}
+h1{font:600 24px/1.2 Georgia,serif;letter-spacing:-.65px;margin:0;display:flex;gap:12px;align-items:center}
+svg{flex:none}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:6px 0;color:var(--blue);font-weight:600}
+button:hover{text-decoration:underline}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav button,.section-title button,footer{font-size:14px}
+form{padding-bottom:21px}
+select,.search{height:54px;border:1px solid #b7c7d3;background:white;border-radius:10px}
+select{padding:0 13px;width:215px;font-weight:600}
+.search{display:flex;align-items:center;padding:0 16px;gap:12px;flex:1;min-width:0;color:var(--soft)}
+input{padding:0;border:none;min-width:30px;flex:1;color:var(--ink);font-size:18px;outline:none}
+.search:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+input:focus-visible{outline:none}
+input::placeholder{color:#617487}
+.tools{gap:10px}
+.tools span{color:var(--soft);font-size:14px}
+.workspace{display:grid;grid-template-columns:33% minmax(0,1fr);background:var(--paper);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+aside{border-right:1px solid var(--rule);min-width:0}
+.heading{padding:18px 20px;color:var(--soft);font-size:14px;gap:12px}
+#results{max-height:590px;overflow:auto;scrollbar-gutter:stable}
+#results button{display:flex;width:100%;gap:10px;align-items:baseline;justify-content:space-between;border-left:4px solid transparent;padding:13px 14px 13px 16px;color:var(--ink);font-weight:500;text-align:left;font-size:16px}
+#results button:hover{background:var(--mist);text-decoration:none}
+#results button[aria-pressed=true]{background:var(--tint);color:var(--blue);border-left-color:var(--blue);font-weight:650}
+#results button:focus-visible{outline-offset:-4px}
+#results button span:first-child{overflow-wrap:anywhere}
+#results button span:last-child{font-size:14px;color:var(--soft)}
+#results #more{color:var(--blue)}
+#detail{padding:32px clamp(24px,4vw,52px) 28px;min-height:590px}
+h2{font:normal clamp(36px,4.1vw,55px)/1.16 Georgia,"Songti TC",serif;letter-spacing:-1px;overflow-wrap:anywhere;margin:14px 0 18px}
+h3{font-size:17px;margin:0}
+p{margin:0 0 15px}
+#context{font-weight:600;color:var(--teal);font-size:15px}
+#summary{font-size:18px;margin-bottom:12px}
+#summary strong{color:var(--blue)}
+#qualifier,.note{font-size:14px;color:var(--soft)}
+#qualifier{padding:9px 13px;background:var(--mist);border-left:3px solid var(--rule);margin:10px 0}
+#chart{margin:25px 0}
+.bar{gap:15px;margin:15px 0;font-size:15px}
+.bar .label{width:128px}
+.track{background:#edf1f6;flex:1;height:17px;border-radius:3px}
+.fill{border-radius:3px;background:#73909e;height:100%}
+.bar:first-child .fill{background:var(--blue)}
+.bar:first-child{font-weight:650}
+.measure{width:85px;text-align:right}
+#interval{margin:15px 0 0}
+hr{border:none;border-top:1px solid var(--rule);margin:24px 0 19px}
+#records{padding-left:0;list-style:none;margin:8px 0}
+#records li{color:var(--soft);padding:2px 0;overflow-wrap:anywhere;font-size:14px}
+#records b{font-weight:500;color:var(--ink)}
+#choice{padding:10px 14px;background:#fff4d8;color:#664100;border-radius:6px;font-size:14px}
+#choice button{padding:2px 6px;text-decoration:underline;overflow-wrap:anywhere}
+#nothing{align-self:center;color:var(--soft);padding:42px}
+#nothing h2{color:var(--ink);font-size:32px}
+dialog{width:min(92vw,620px);border:none;border-radius:14px;color:var(--ink);padding:24px 30px}
+dialog::backdrop{background:#112d4380}
+dialog h2{font-size:29px;margin:6px 0 14px}
+dialog p,dialog li{font-size:15px}
+dialog pre{font:14px/1.6 "Segoe UI",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:var(--blue)}
+footer{color:var(--soft);gap:15px;flex-wrap:wrap;padding:16px 0 24px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+  header{padding:16px 0}
+  h1{font-size:21px;gap:7px}
+  h1 svg{width:28px}
+  nav{gap:12px}
+  .workspace{grid-template-columns:1fr}
+  aside{border-right:0;border-bottom:1px solid var(--rule)}
+  .heading{padding:10px 15px 6px}
+  #results{max-height:158px}
+  #results button{padding:9px 15px 9px 11px;font-size:15px}
+  #detail{min-height:0;padding:24px}
+  form{gap:8px;padding-bottom:14px}
+  select{width:145px}
+  select,.search{height:48px}
+  input{font-size:16px}
+}
+@media(max-width:540px){
+  header{flex-wrap:wrap;gap:6px}
+  nav{width:100%;justify-content:space-between}
+  form{flex-direction:column;align-items:stretch}
+  select{width:100%;height:42px}
+  .search{min-height:48px;padding:0 10px}
+  #detail,#nothing{padding:19px 15px}
+  h2{margin:9px 0 12px;font-size:34px}
+  #summary{font-size:16px}
+  #context{font-size:14px}
+  .bar{gap:7px;font-size:13px}
+  .bar .label{width:102px}
+  .measure{width:64px}
+  .track{height:12px}
+  footer{gap:5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+    <path fill="#264aaf" d="M2 7a5 5 0 015-5h17a5 5 0 015 5v13a5 5 0 01-5 5H13L5 32v-8a5 5 0 01-3-4z"/>
+    <path stroke="white" fill="none" stroke-linecap="round" stroke-width="2.3" d="M8 12v3m5-8v13m5-10v7m5-5v3"/>
+    <path fill="#00695d" d="M32 11h1a5 5 0 015 5v13a5 5 0 01-3 4v5l-7-5H16l-3-1 5-4h7a7 7 0 007-7z"/>
+  </svg>Listed but Unspoken</h1>
+  <nav><button data-open="guide">How to read this</button><button data-open="sources">Sources &amp; licences</button></nav>
+</header>
+<main>
+  <form id="controls" role="search">
+    <select id="language" aria-label="Language">@@OPTIONS@@</select>
+    <div class="search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="query" aria-label="Search phrases" placeholder="Search phrases" autocomplete="off" spellcheck="false">
+    </div>
+  </form>
+  <noscript>Enable JavaScript to use the offline explorer or open the CSV tables in the source archive.</noscript>
+  <div class="workspace">
+    <aside aria-label="Matching phrases">
+      <div class="heading"><span id="total" role="status">Opening table…</span><span>Spoken hits</span></div>
+      <div id="results"></div>
+    </aside>
+    <article id="detail" hidden>
+      <div id="choice" hidden></div>
+      <div id="context"></div>
+      <h2 id="phrase" aria-live="polite"></h2>
+      <p id="summary"></p>
+      <p id="qualifier" hidden></p>
+      <section id="chart">
+        <h3 id="axis"></h3>
+        <div id="bars"></div>
+        <p class="note" id="interval"></p>
+        <p class="note" id="caution"></p>
+      </section>
+      <hr>
+      <section>
+        <div class="section-title"><h3>Source entries</h3><button id="save">Save JSON</button></div>
+        <ul id="records"></ul>
+        <p class="note" id="shared" hidden>Both IDs use the same evidence. Count these hits once.</p>
+      </section>
+    </article>
+    <section id="nothing" hidden>
+      <h2 id="emptyTitle">No matching entry</h2>
+      <p id="emptyText">Try a shorter spelling or another language. An absent entry has no frequency estimate.</p>
+      <button id="reset">Show examples</button>
+    </section>
+  </div>
+</main>
+<footer><span>Peter Pang · v@@VERSION@@</span><span>Search stays on this device. No network connection needed.</span></footer>
+
+<dialog id="guide">
+  <div class="row"><h2>Reading the counts</h2><button data-close>Close</button></div>
+  <p>Pick a language, then type part of a phrase. The first few entries are examples. Once you type, exact spelling comes first, followed by other matching forms in order of spoken hits.</p>
+  <p>A hit means the phrase matcher found this form in the captions. Some uses may be literal. One video can contain many hits. Cantonese combines videos and transcript clips.</p>
+  <p>Compare rates within a language. The unit is a word for eight languages and a character for Cantonese, Mandarin, Japanese and Korean. Speech here mostly comes from YouTube, which includes planned speech. Subtitles and TED talks form a separate comparison sample.</p>
+  <p>Zero means no hits remain in this sample. Some rare matches were removed after review. An absent entry has no count. The 95% Poisson interval describes uncertainty from the count and cannot account for all matching errors.</p>
+  <p>Search keeps spellings separate. For example, try <button id="french">MESDAMES ET MESSIEURS</button> in French to see two records that would collide if lowercased.</p>
+  <p>Search covers the twelve public main tables, including mined phrases. The research paper used a different selection of dictionary entries. This explorer excludes the extra automatic tracks and the noncommercial Emilia file.</p>
+</dialog>
+<dialog id="sources">
+  <div class="row"><h2>Sources &amp; licences</h2><button data-close>Close</button></div>
+  <p><a href="https://github.com/chessy795/listed-but-unspoken-data" target="_blank" rel="noopener noreferrer">Repository</a>
+   · <a href="https://doi.org/10.5281/zenodo.25058963" target="_blank" rel="noopener noreferrer">Research paper</a>
+   · <a href="https://doi.org/10.5281/zenodo.24886482" target="_blank" rel="noopener noreferrer">Data archive</a></p>
+  <p>The Japanese inventory includes JMdict material from the Electronic Dictionary Research and Development Group.
+    <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener noreferrer">JMdict documentation</a>
+    · <a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener noreferrer">EDRDG licence</a></p>
+  <pre>@@CREDITS@@
+@@LICENSE@@</pre>
+</dialog>
+<script id="tables" type="application/json">@@TABLES@@</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const compressed = JSON.parse(byId("tables").textContent);
+const specialCase = @@FOLDS@@;
+const key = s => Array.from(s.normalize("NFC"), ch => specialCase[ch] ?? ch.toLowerCase())
+  .join("").trim().replace(/\s+/gu, " ");
+const format = n => n.toLocaleString("en-US", {maximumFractionDigits: 4});
+const language = byId("language"), query = byId("query"), results = byId("results");
+const samples = ["break the ice","at the end of the day","in a nutshell","spill the beans",
+  "under the weather","piece of cake","snap, crackle and pop","super trouper"];
+const groups = {yue:"yue",zh:"zh-Hant",tl:"fil"};
+let version = 0, table, active, matches, page, equivalents, current;
+function tag(name, text, className) {
+  const node = document.createElement(name);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function show(form) {
+  current = form;
+  for (const button of results.querySelectorAll("button[data-id]")) {
+    button.setAttribute("aria-pressed", String(matches[Number(button.dataset.id)] === form));
+  }
+  const choice = byId("choice");
+  choice.hidden = equivalents.length < 2;
+  choice.replaceChildren();
+  if (!choice.hidden) {
+    choice.append("These spellings have separate records. Choose one. ");
+    for (const f of equivalents) {
+      const button = tag("button", f.item + " (" + format(f.count) + ")");
+      button.onclick = () => show(f);
+      choice.append(button);
+    }
+  }
+  const {item, entries, count, videos, rate_pm, ci_low, ci_high} = form;
+  const types = [...new Set(entries.map(e => e.type).filter(Boolean))];
+  byId("context").textContent = [table.name,...types].join(" · ");
+  byId("phrase").textContent = item;
+  byId("phrase").lang = groups[active] || active;
+  const unit = active === "yue" ? (videos === 1 ? "video or clip" : "videos or clips")
+                                : (videos === 1 ? "video" : "videos");
+  const summary = byId("summary");
+  summary.replaceChildren(tag("strong", format(count) + (count === 1 ? " hit" : " hits")));
+  if (count) summary.append(" across " + format(videos) + " " + unit + ".");
+  else summary.append(" in this sample.");
+  const qualifier = byId("qualifier");
+  qualifier.hidden = count > 0;
+  qualifier.textContent = form.evidence === "corrected_zero"
+    ? "The recorded matches were set to zero after false-match review."
+    : "No hits were observed. Speakers may still use this phrase.";
+  byId("axis").textContent = "Occurrences per million " + table.unit;
+  const bars = byId("bars");
+  bars.replaceChildren();
+  const series = [["Spoken captions",rate_pm],[active === "tl" ? "Wikipedia" : "News",form.written_pm],
+    ["Forum posts",form.forum_pm],["Subtitles & talks",form.translated_pm]].filter(pair => pair[1] != null);
+  const max = Math.max(...series.map(pair => pair[1]));
+  for (const [label,value] of series) {
+    const row = tag("div","","bar"), track = tag("div","","track"), fill = tag("div","","fill");
+    fill.style.width = (max ? 100 * value / max : 0) + "%";
+    track.append(fill);
+    row.append(tag("span",label,"label"),track,tag("span",format(value),"measure"));
+    bars.append(row);
+  }
+  byId("interval").textContent = "The spoken sample contains " + format(table.units) + " " + table.unit +
+    ". The 95% interval is " + format(ci_low) + "–" + format(ci_high) + " per million.";
+  byId("caution").textContent = ["zh","yue","ko","ja","tl"].includes(active)
+    ? "Treat rare-item rankings in this language as approximate."
+    : "Counts include matches to a phrase’s form. Some uses may be literal.";
+  byId("shared").hidden = entries.length < 2;
+  byId("records").replaceChildren(...entries.map(e => {
+    const li = tag("li","");
+    li.append(tag("b",e.id)," · ",e.sources || "source unspecified");
+    return li;
+  }));
+}
+function more() {
+  const end = Math.min(page + 40, matches.length);
+  byId("more")?.remove();
+  for (; page < end; page++) {
+    const f = matches[page], button = tag("button","");
+    button.dataset.id = page;
+    button.setAttribute("aria-pressed",String(current === f));
+    const name = tag("span",f.item);
+    name.lang = groups[active] || active;
+    button.append(name,tag("span",format(f.count)));
+    button.onclick = () => show(f);
+    results.append(button);
+  }
+  if (end < matches.length) {
+    const next = tag("button","Show more");
+    next.id = "more";
+    next.onclick = () => { more(); results.children[end].focus(); };
+    results.append(next);
+  }
+}
+function search() {
+  if (!table) return;
+  const term = key(query.value);
+  matches = table.forms.filter(f => f.key.includes(term));
+  equivalents = term ? matches.filter(f => f.key === term) : [];
+  const pins = term ? [query.value, ...equivalents.map(f => f.item)] :
+    active === "en" ? samples : [table.example];
+  const pinned = [...new Set(pins)].map(item => table.byItem.get(item)).filter(Boolean);
+  const chosen = new Set(pinned);
+  matches = pinned.concat(matches.filter(f => !chosen.has(f)));
+  byId("total").textContent = format(matches.length) + (matches.length === 1 ? " form" : " forms");
+  byId("detail").hidden = !matches.length;
+  byId("nothing").hidden = !!matches.length;
+  results.replaceChildren();
+  results.scrollTop = 0;
+  current = null;
+  page = 0;
+  more();
+  if (matches.length) show(matches[0]);
+}
+async function selectLanguage(initial = "") {
+  const id = ++version;
+  const lang = language.value;
+  byId("emptyTitle").textContent = "No matching entry";
+  byId("emptyText").textContent = "Try a shorter spelling or another language. An absent entry has no frequency estimate.";
+  byId("reset").hidden = false;
+  table = current = null;
+  query.value = initial;
+  query.disabled = true;
+  byId("total").textContent = "Opening table…";
+  results.replaceChildren();
+  byId("detail").hidden = byId("nothing").hidden = true;
+  try {
+    const bytes = Uint8Array.from(atob(compressed[lang]), c => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+    const decoded = await new Response(stream).json();
+    if (id !== version) return;
+    active = lang;
+    table = decoded;
+    table.byItem = new Map();
+    for (const f of table.forms) {
+      f.key = key(f.item);
+      table.byItem.set(f.item,f);
+    }
+    table.forms.sort((a,b) => b.count - a.count);
+    query.placeholder = "Search " + table.name + " phrases";
+    query.disabled = false;
+    search();
+  } catch (e) {
+    if (id !== version) return;
+    byId("total").textContent = "Table unavailable";
+    byId("nothing").hidden = false;
+    byId("emptyTitle").textContent = "This table couldn’t open";
+    byId("emptyText").textContent = "Use a current browser with offline decompression support or open the CSV in the repository.";
+    byId("reset").hidden = true;
+  }
+}
+query.oninput = search;
+language.onchange = () => selectLanguage();
+byId("controls").onsubmit = e => {e.preventDefault();search();};
+byId("reset").onclick = () => {query.value="";search();query.focus();};
+byId("save").onclick = () => {
+  if (!current) return;
+  const {key: ignored,...form} = current;
+  const record = {lang:active, units:table.units, unit:table.unit, coverage_unit:table.coverage_unit,
+    form, source:"https://doi.org/10.5281/zenodo.24886482", licence:"CC BY-SA 4.0", author:"Peter Pang"};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:"application/json"}));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "phrase-" + active + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+for (const button of document.querySelectorAll("[data-open]")) {
+  button.onclick = () => byId(button.dataset.open).showModal();
+}
+for (const button of document.querySelectorAll("[data-close]")) {
+  button.onclick = () => button.closest("dialog").close();
+}
+byId("french").onclick = () => {byId("guide").close();language.value="fr";selectLanguage("MESDAMES ET MESSIEURS");};
+selectLanguage();
+</script>
+</body>
+</html>
